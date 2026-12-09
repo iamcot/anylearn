@@ -4,7 +4,7 @@ Sinh tự động: `python3 scripts/battle_assets.py prompts` (đừng sửa tay
 
 ## Cách dùng
 
-- **Tự động** (có OPENAI_API_KEY, ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID): `python3 scripts/battle_assets.py gen --tier 1` rồi `build`.
+- **Tự động, một lệnh**: ghi OPENAI_API_KEY, ELEVENLABS_API_KEY, ELEVENLABS_VOICE_ID vào `assets/battle/.env` (git bỏ qua) rồi chạy `./scripts/battle_assets.sh` (tier 1; `--tier 2` = tất cả, `--audio` / `--images` = một nửa, `--dry-run` = xem chi phí). Script tạo ảnh + âm thanh ElevenLabs, cắt sprite, build, in tình trạng; chạy lại chỉ làm phần còn thiếu.
 - **ChatGPT bằng tay**: `python3 scripts/battle_assets.py helper --only fighters` chép từng prompt vào clipboard, bạn dán vào ChatGPT (đính kèm ảnh tham chiếu ghi bên dưới), tải ảnh về, script tự đổi tên và cất vào `assets/battle/src/`. Hoặc tự lưu file đúng tên ở cột "Lưu thành".
 - **ElevenLabs bằng tay**: Sound Effects / Music / Text to Speech, dán prompt, tải mp3, lưu đúng tên.
 - Xong chạy `python3 scripts/battle_assets.py build`: cắt sheet, xóa nền, nén webp/mp3 vào `anylearn_v2/public/battle/` và cập nhật danh sách cho game. Thiếu file nào game dùng hình vẽ tạm, không lỗi.
