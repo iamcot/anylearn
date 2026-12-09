@@ -54,6 +54,13 @@ TRANSPARENT = 'Single character centred, full body visible with a little margin,
 GRID = ('A sprite sheet: {cols} columns x {rows} rows grid of equal cells, {n} animation frames read left to right, top to bottom. '
         'The SAME character at the SAME size, scale and position in every cell, feet on the same line, only the pose changes; '
         'smooth in-between poses so the frames loop; transparent background; no grid lines, no borders, no numbers.')
+# Attacks must not use GRID: with "same position, only the pose changes" the models draw a character that stands still and
+# barely moves an arm. Chibi bodies have stubby limbs, so the whole body does the hitting (squash and stretch, lunge, smear).
+ACTION_GRID = ('A sprite sheet: {cols} columns x {rows} rows grid of equal cells, {n} animation frames read left to right, top to bottom. '
+               'The SAME character at the SAME size in every cell, feet on the same ground line, but the body MOVES inside its cell: '
+               'start in the left third of the cell, leave empty space in front so the lunge can travel forward. '
+               'Exaggerated cartoon animation, strong squash and stretch, big readable silhouettes, motion lines and smear frames; '
+               'transparent background; no grid lines, no borders, no numbers.')
 LEO = ('Leo, the anyLEARN mascot from the reference picture: a soft rounded-square body (the body is the head), two big white eyes '
        'with dark pupils and a white sparkle, pink cheeks, a small smile, oval ears on both sides used as little arms, two round '
        'feet, and an open blue book printed on the belly. Keep his exact shape, face and outline style; only the colour and the '
@@ -76,8 +83,21 @@ FIGHTER_POSES = [
     # (pose, tier, frames, grid, action)
     ('idle', 1, 1, None, 'standing ready in a friendly fighting stance, facing right, small confident smile'),
     ('idle_sheet', 1, 6, (3, 2), 'idle loop facing right: gentle breathing bob up and down, one blink in the middle, ears sway slightly'),
-    ('attack_sheet', 1, 6, (3, 2), 'quick attack facing right: wind-up, lunge forward, ear-fist punch with a small burst of {energy}, recover'),
-    ('special_sheet', 2, 6, (3, 2), 'power move facing right: crouch and gather {energy} in both ears, glowing book on the belly, push both palms forward releasing a big wave, recover'),
+    ('attack_sheet', 1, 6, (3, 2), 'flying body-slam headbutt facing right, the WHOLE body attacks (the arms are tiny, do not rely on them). '
+     'Frame 1: squash down low, body flattened wide, eyes determined, back foot planted. '
+     'Frame 2: spring forward, body stretched long and tilted 30 degrees forward, both feet off the ground, speed lines behind. '
+     'Frame 3: smear frame, body a stretched blur travelling to the right half of the cell, sprout and headband trailing back. '
+     'Frame 4: IMPACT at the right edge of the cell, forehead and one ear-fist forward, body squashed flat against an invisible target, '
+     'a big jagged starburst of {energy} twice the size of the head. '
+     'Frame 5: bounce back to the middle of the cell, body springy, little sparkles. '
+     'Frame 6: land back in the start spot, proud smile, ready stance'),
+    ('special_sheet', 2, 6, (3, 2), 'book-power blast facing right, the whole body throws it. '
+     'Frame 1: crouch deep, body squashed, the blue book on the belly starts to glow. '
+     'Frame 2: lean far back like a spring, eyes shut tight, {energy} swirling around the body. '
+     'Frame 3: lunge forward 30 degrees, body stretched long, the book on the belly flashes bright. '
+     'Frame 4: belly thrust forward, a huge cone of {energy} bursting out of the book to the right edge of the cell, ears thrown back. '
+     'Frame 5: recoil, sliding back a little with dust puffs under the feet. '
+     'Frame 6: stand tall, wink, small sparkles fading'),
     ('hurt', 2, 1, None, 'hit and knocked back a little, facing right, eyes squeezed shut, small sweat drop, still cute (no injury, no blood)'),
     ('win_sheet', 2, 6, (3, 2), 'victory facing the viewer: hop up with both ears raised, spin, cheer, land with a happy pose'),
     ('ko', 2, 1, None, 'sitting on the ground dizzy, swirly eyes, three little stars circling the head, cute and funny (not hurt)'),
@@ -122,7 +142,7 @@ MONSTERS = [
 MONSTER_POSES = [
     ('idle', 1, 1, None, 'standing facing left, ready to fight, mischievous but cute'),
     ('idle_sheet', 2, 4, (2, 2), 'idle loop facing left: bob up and down, blink'),
-    ('attack', 2, 1, None, 'attacking facing left, leaning forward with a playful swipe'),
+    ('attack', 2, 1, None, 'attacking facing left: the whole body lunges forward, tilted 30 degrees, stretched long with squash and stretch, speed lines behind, a cartoon impact star in front, playful not scary'),
     ('hurt', 2, 1, None, 'hit facing left, eyes squeezed shut, bouncing back, funny (no injury)'),
     ('ko', 2, 1, None, 'defeated: flat on the ground with swirly eyes and little stars, funny and cute'),
 ]
@@ -227,7 +247,8 @@ def items():
 
 def image(id_, tier, body, frames, grid, refs):
     cols, rows = grid or (1, 1)
-    sheet = GRID.format(cols=cols, rows=rows, n=frames) if grid else TRANSPARENT
+    action = id_.endswith(('_attack_sheet', '_special_sheet'))
+    sheet = (ACTION_GRID if action else GRID).format(cols=cols, rows=rows, n=frames) if grid else TRANSPARENT
     size = '1536x1024' if grid and cols > rows else '1024x1024'
     return {'id': id_, 'kind': 'image', 'tier': tier, 'frames': frames, 'grid': grid, 'refs': refs, 'transparent': True,
             'size': size, 'prompt': f'{STYLE} {body} {sheet}'}
