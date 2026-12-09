@@ -47,7 +47,7 @@ export default function FunBattle() {
       <Button icon={<ArrowLeftOutlined />} onClick={() => navigate('/fun-events')}>Vui học</Button>
       <Typography.Title level={4} style={{ marginTop: 12 }}>Võ đài Leo</Typography.Title>
       <Alert type="info" showIcon style={{ marginBottom: 16 }}
-        message="Đấu trắc nghiệm đối kháng: trả lời đúng ra đòn, chuỗi đúng 3/5/7/10 ra Đòn kép, Chưởng Leo, Bão sao, Tuyệt kỹ. Đấu hạng dùng chung sao Leo rank. Đấu trực tiếp và thách đấu bạn là tương tác giữa người chơi: bật / tắt từng chế độ ở Cài đặt > Công tắc, cả game ở Vui học > Mở dần từng game (battle)." />
+        message="Đấu trắc nghiệm đối kháng: trả lời đúng ra đòn, chuỗi đúng 3/5/7/10 ra Đòn kép, Chưởng Leo, Bão sao, Tuyệt kỹ. Đấu hạng dùng chung sao Leo rank. Đấu trực tiếp và thách đấu bạn là tương tác giữa người chơi: bật / tắt từng chế độ ở Cài đặt > Bật tắt, cả game ở Vui học > Mở dần từng game (battle)." />
 
       <Row gutter={16} style={{ marginBottom: 16 }}>
         <Col xs={12} md={4}><Statistic title="Người chơi" value={o?.players ?? 0} /></Col>

@@ -838,3 +838,14 @@ Menu "Giải trí" > "Vui học" > nút "Nông trại". Người chơi gieo hạ
 - **Số liệu thêm**: thu phân 7 ngày, đơn đã giao 7 ngày, đơn đang mở, Hạt Tri thức đã phát 7 ngày, và số người chơi theo nhóm cấp (1-3, 4-6, 7-10, 11+).
 - **Tạm tắt (giấy phép G1, NĐ 147/2024)**: Leo Xu **không đổi được voucher** nữa, và tương tác giữa người chơi (hàng xóm, tưới giúp, hái trộm) bị tắt bằng công tắc "Cho người chơi tương tác" (nhóm Xã hội, mặc định tắt) và đã ẩn tab Hàng xóm. Chỉ bật lại khi đã có giấy phép phù hợp. Nút "Mời bạn" ở trang Vui học vẫn dùng.
 - Ảnh cây: thêm sheet ảnh vào `assets/farm/`, chạy `python3 scripts/farm_split_sheet.py` rồi `python3 scripts/farm_assets.py` (xem CLAUDE.md), commit ảnh webp trong `anylearn_v2/public/farm`.
+
+### Võ đài Leo (plan 23)
+
+Menu "Giải trí" > "Vui học" > nút "Võ đài Leo". Người chơi trả lời trắc nghiệm để ra đòn: đúng là đánh, đúng liền 3/5/7/10 câu ra Đòn kép, Chưởng Leo, Bão sao, Tuyệt kỹ. Câu khó có nhiều giờ hơn và đánh mạnh hơn.
+
+- **Bật / tắt**: cả game ở Vui học > "Mở dần từng game" (game `battle`: tất cả / tester / tắt). Từng chế độ ở tab Cài đặt > "Bật tắt": Đấu hạng, Hành trình, Đấu trực tiếp, Thách đấu bạn. Đấu trực tiếp và thách đấu bạn là **tương tác giữa người chơi** (liên quan giấy phép G1); tắt hai công tắc này là game chỉ còn đấu với quái, bóng và Leo máy.
+- **Màn chơi**: 8 vùng (theo 8 hạng Leo rank), mỗi vùng 6 màn, màn 5 tinh anh, màn 6 trùm. Sửa tên quái, kỹ năng (sương mù, gió lốc, giáp đá, hồi máu), máu, số câu, sát thương mỗi lần quái đánh, năng lượng, bật / tắt; bấm "Lưu" ở dòng đó. Quái chỉ đánh khi người chơi trả lời sai, nên màn dễ hay khó chủ yếu do **máu quái so với số câu** và **sát thương so với 100 máu người chơi**. Cột "Người qua" cho biết bao nhiêu người đã qua màn: màn nào ít người qua bất thường thì giảm máu hoặc tăng số câu.
+- **Cài đặt** (mỗi số có min / max): giây theo độ khó, sát thương gốc, thưởng nhanh, hệ số chuỗi và điểm cộng của từng chiêu; đấu hạng (năng lượng, máu, số câu, số ngày giữ bóng); Hành trình (máu người chơi, số vật phẩm 50:50 / thêm giờ mỗi màn, thông số kỹ năng trùm); hàng chờ và phòng; thưởng (Leo Xu mỗi trận thắng, số lần trong ngày, Leo Xu qua màn lần đầu, trùm, rương vùng, sticker khi hạ trùm); nhịp trận và chống gian lận (đúng dưới 1 giây = gắn cờ).
+- **Đấu hạng** dùng chung sao Leo rank: thắng +1 sao (+2 nếu thắng tuyệt đối hoặc kết bằng Tuyệt kỹ), thua như một câu sai ở Leo rank (có khiên, có lá chắn hạng). Trận bị gắn cờ không tính sao, không nhận Leo Xu và không làm "bóng" cho người khác.
+- **Số liệu**: người chơi, trận hôm nay / 7 ngày, trận trực tiếp và bạn bè, trận bị gắn cờ, Leo Xu phát 7 ngày; tab Thống kê cho tỉ lệ thắng theo chế độ (đấu với bóng / Leo máy nên quanh 50-60%).
+- Ảnh và âm thanh: chạy `python3 scripts/battle_assets.py` (xem CLAUDE.md); chưa có ảnh thì game dùng hình Leo vẽ tạm, chưa có âm thanh thì im lặng.

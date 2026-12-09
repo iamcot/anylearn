@@ -130,10 +130,19 @@ export default function MatchScreen({ token, matchId, coinName }: { token: strin
       counted.current = m.id
       stopMusic()
       const out = m.result?.outcome
-      if (out === 'win') { play('sfx/win'); play('voice/v_win', 1) } else if (out === 'lose') { play('sfx/lose'); play('voice/v_lose', 1) }
+      if (m.result?.ko) play('voice/v_ko', 1)
+      if (out === 'win') { play('sfx/win'); setTimeout(() => play('voice/v_win', 1), 900) } else if (out === 'lose') { play('sfx/lose'); setTimeout(() => play('voice/v_lose', 1), 900) }
     }
   }, [m])
   useEffect(() => () => stopMusic(), [])
+
+  const readyId = useRef<number | null>(null)
+  useEffect(() => {
+    if (m?.status === 'live' && !m.last && readyId.current !== m.id) {
+      readyId.current = m.id
+      play('voice/v_ready', 1)
+    }
+  }, [m?.status, m?.last, m?.id])
 
   if (!m) {
     return (

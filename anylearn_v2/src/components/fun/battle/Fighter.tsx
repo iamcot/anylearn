@@ -55,44 +55,54 @@ export default function Fighter({ kind, artKey, pose, facing, label, beat = 0, c
   )
 }
 
-/** A cute placeholder body: round, two eyes, cheeks; monsters get little horns. */
+/** A placeholder in Leo's shape (rounded body, big eyes, side ears, little feet, the open book) in the fighter's colour; monsters are round with horns. */
 function FallbackBody({ kind, artKey, pose }: { kind: 'fighters' | 'monsters'; artKey: string | null | undefined; pose: Pose }) {
   const tone = kind === 'monsters' ? 'monster' : fighterTone(artKey)
+  const fill = TONE_FILL[tone]
   const ko = pose === 'ko'
   const hurt = pose === 'hurt'
+  const happy = pose === 'win' || pose === 'attack' || pose === 'special'
+  const eyes = ko ? (
+    <g className="stroke-ink" strokeWidth="3" strokeLinecap="round">
+      <path d="M32 40 l9 9 M41 40 l-9 9" />
+      <path d="M59 40 l9 9 M68 40 l-9 9" />
+    </g>
+  ) : (
+    <g>
+      <circle cx="37" cy="44" r="10" className="fill-white" />
+      <circle cx="63" cy="44" r="10" className="fill-white" />
+      <ellipse cx="38" cy="46" rx="5" ry={hurt ? 2 : 5} className="fill-ink" />
+      <ellipse cx="62" cy="46" rx="5" ry={hurt ? 2 : 5} className="fill-ink" />
+      {!hurt && <circle cx="39.5" cy="44" r="1.6" className="fill-white" />}
+      {!hurt && <circle cx="63.5" cy="44" r="1.6" className="fill-white" />}
+    </g>
+  )
+  if (kind === 'monsters') {
+    return (
+      <svg viewBox="0 0 100 100" className="size-full drop-shadow-[0_6px_6px_rgba(7,27,51,.35)]">
+        <g className={fill}><path d="M28 30 L22 8 L40 24 Z" /><path d="M72 30 L78 8 L60 24 Z" /></g>
+        <circle cx="50" cy="54" r="32" className={fill} />
+        <ellipse cx="50" cy="92" rx="22" ry="4" className="fill-navy" opacity=".18" />
+        {eyes}
+        <path d={happy ? 'M42 66 Q50 73 58 66' : 'M43 68 Q50 64 57 68'} className="stroke-ink" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      </svg>
+    )
+  }
   return (
     <svg viewBox="0 0 100 100" className="size-full drop-shadow-[0_6px_6px_rgba(7,27,51,.35)]">
-      {kind === 'monsters' && (
-        <g className={TONE_FILL[tone]}>
-          <path d="M28 30 L22 8 L40 24 Z" />
-          <path d="M72 30 L78 8 L60 24 Z" />
-        </g>
-      )}
-      {kind === 'fighters' && (
-        <g className={TONE_FILL[tone]} opacity=".85">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <circle key={i} cx={50 + 36 * Math.cos((i / 10) * Math.PI * 2)} cy={52 + 36 * Math.sin((i / 10) * Math.PI * 2)} r="12" />
-          ))}
-        </g>
-      )}
-      <circle cx="50" cy="52" r="32" className={kind === 'monsters' ? TONE_FILL[tone] : 'fill-yellow'} />
-      <ellipse cx="50" cy="88" rx="22" ry="5" className="fill-navy" opacity=".18" />
-      {ko ? (
-        <g className="stroke-ink" strokeWidth="3" strokeLinecap="round">
-          <path d="M34 44 l8 8 M42 44 l-8 8" />
-          <path d="M58 44 l8 8 M66 44 l-8 8" />
-        </g>
-      ) : (
-        <g className="fill-ink">
-          <ellipse cx="39" cy={hurt ? 50 : 48} rx="4.5" ry={hurt ? 2 : 6} />
-          <ellipse cx="61" cy={hurt ? 50 : 48} rx="4.5" ry={hurt ? 2 : 6} />
-          <circle cx="40.5" cy="46" r="1.6" className="fill-white" />
-          <circle cx="62.5" cy="46" r="1.6" className="fill-white" />
-        </g>
-      )}
-      <ellipse cx="32" cy="60" rx="5" ry="3" className="fill-battle-flower" opacity=".55" />
-      <ellipse cx="68" cy="60" rx="5" ry="3" className="fill-battle-flower" opacity=".55" />
-      <path d={pose === 'win' || pose === 'attack' || pose === 'special' ? 'M42 64 Q50 73 58 64' : 'M44 66 Q50 69 56 66'} className="stroke-ink" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <ellipse cx="50" cy="95" rx="24" ry="3.5" className="fill-navy" opacity=".18" />
+      <circle cx="38" cy="88" r="7" className={`${fill} stroke-ink`} strokeWidth="2" />
+      <circle cx="62" cy="88" r="7" className={`${fill} stroke-ink`} strokeWidth="2" />
+      <ellipse cx="14" cy="56" rx="7" ry="11" className={`${fill} stroke-ink`} strokeWidth="2" />
+      <ellipse cx="86" cy="56" rx="7" ry="11" className={`${fill} stroke-ink`} strokeWidth="2" />
+      <rect x="16" y="18" width="68" height="68" rx="26" className={fill} />
+      <ellipse cx="34" cy="28" rx="12" ry="7" className="fill-white" opacity=".35" />
+      {eyes}
+      <ellipse cx="26" cy="58" rx="5" ry="3" className="fill-battle-flower" opacity=".6" />
+      <ellipse cx="74" cy="58" rx="5" ry="3" className="fill-battle-flower" opacity=".6" />
+      <path d={happy ? 'M42 58 Q50 66 58 58' : 'M43 60 Q50 64 57 60'} className="stroke-ink" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      <path d="M36 68 L50 72 L64 68 L64 80 L50 84 L36 80 Z" className="fill-blue" />
+      <path d="M50 72 L50 84" className="stroke-blue-dark" strokeWidth="1.5" />
     </svg>
   )
 }
