@@ -10,6 +10,7 @@ const SHORTCUTS: Shortcut[] = [
   { href: '/fun/sticker', image: '/fun/leo_sticker.png', label: 'Sticker', game: 'sticker' },
   { href: '/fun/explore', image: '/fun/leo_discovery.png', label: 'Khám phá', game: 'explore' },
   { href: '/fun/farm', image: '/farm/leo_farmer_cheer.webp', label: 'Nông trại', game: 'farm' },
+  { href: '/fun/battle', image: '/fun/leo_rank.png', label: 'Võ đài', game: 'battle' },
 ]
 
 /** The four main places of Vui học as Leo pictures with a green outlined label under each; a game closed to the person is left out. */
@@ -18,7 +19,7 @@ export default function FunShortcuts({ access }: { access: FunAccess | null }) {
   // every game closed: the page says Vui học is being tried out, a shop alone would lead nowhere
   if (!shown.some(s => s.game)) return null
   return (
-    <nav aria-label="Lối tắt Vui học" className="mt-4 grid grid-cols-5 gap-1 lg:gap-2">
+    <nav aria-label="Lối tắt Vui học" className="mt-4 grid grid-cols-3 gap-1 sm:grid-cols-6 lg:gap-2">
       {shown.map(s => (
         <Link key={s.href} href={s.href} className="flex flex-col items-center gap-1.5 text-center no-underline">
           {s.image

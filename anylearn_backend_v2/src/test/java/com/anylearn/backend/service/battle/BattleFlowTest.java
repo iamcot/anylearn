@@ -71,10 +71,7 @@ class BattleFlowTest {
                         level, body, QuizRules.hash(body));
             }
         }
-        Map<String, Object> numbers = new java.util.HashMap<>(settings.asMap());
-        numbers.put("flag_fast_ms", 1000);
-        numbers.put("no_repeat_days", 0);
-        assertNull(settings.save(numbers));
+        assertNull(settings.save(Map.of("numbers", Map.of("flag_fast_ms", 1000, "no_repeat_days", 0))));
     }
 
     /** Index of the option to press: the right one, or the next one round. */

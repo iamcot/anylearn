@@ -33,6 +33,17 @@
   --color-blue-line: #d0e3f5;
   --color-green-line: #c3f0d8;
   --color-red-line: #ffc9c9;
+  /* Võ đài Leo (plan 23): one colour per fighter, the arena night and the monster side */
+  --color-battle-leaf: #22c55e;
+  --color-battle-fire: #ff8a3d;
+  --color-battle-ice: #3da5ff;
+  --color-battle-flower: #ff7eb6;
+  --color-battle-thunder: #ffc23d;
+  --color-battle-night: #8b6cff;
+  --color-battle-rainbow: #25c9c0;
+  --color-battle-monster: #9b5de5;
+  --color-battle-sky: #142850;
+  --color-battle-sky-2: #2d4a8a;
   --radius-card: 1.25rem;
   --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
   --shadow-raised: 0 16px 42px rgba(15, 23, 42, 0.12);
@@ -596,4 +607,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .arena-row-up, .arena-row-down, .arena-row-new { animation: none }
   .arena-title__fill, .arena-go, .arena-wave, .arena-bob, .arena-blink, .arena-count, .arena-in::before { animation: none }
+}
+
+/* ---------------------------------------------------------------- Võ đài Leo (plan 23) */
+/* A sprite sheet is one row of equal frames; `--frames` is set by the component. */
+.battle-sprite {
+  background-repeat: no-repeat;
+  background-size: calc(var(--frames, 1) * 100%) 100%;
+  animation: battle-sprite var(--sprite-ms, 800ms) steps(var(--frames, 1), jump-none) infinite;
+}
+.battle-sprite-once { animation-iteration-count: 1; animation-fill-mode: forwards; }
+@keyframes battle-sprite { from { background-position: 0% 0 } to { background-position: 100% 0 } }
+@keyframes battle-bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-4%) } }
+@keyframes battle-lunge { 0% { transform: translateX(0) } 35% { transform: translateX(28%) scale(1.06) } 100% { transform: translateX(0) } }
+@keyframes battle-lunge-left { 0% { transform: translateX(0) } 35% { transform: translateX(-28%) scale(1.06) } 100% { transform: translateX(0) } }
+@keyframes battle-hurt { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-6%) rotate(-4deg) } 40% { transform: translateX(5%) rotate(3deg) } 60% { transform: translateX(-3%) } }
+@keyframes battle-ko { to { transform: rotate(-80deg) translateY(30%); opacity: .55 } }
+@keyframes battle-win { 0%, 100% { transform: translateY(0) } 30% { transform: translateY(-14%) } 60% { transform: translateY(0) } 80% { transform: translateY(-6%) } }
+@keyframes battle-float { 0% { transform: translate(-50%, 0) scale(.6); opacity: 0 } 15% { transform: translate(-50%, -10px) scale(1.2); opacity: 1 } 100% { transform: translate(-50%, -64px) scale(1); opacity: 0 } }
+@keyframes battle-callout { 0% { transform: scale(.3) rotate(-8deg); opacity: 0 } 20% { transform: scale(1.15) rotate(-3deg); opacity: 1 } 75% { transform: scale(1) rotate(-3deg); opacity: 1 } 100% { transform: scale(1.1) rotate(-3deg); opacity: 0 } }
+@keyframes battle-burst { 0% { transform: scale(.2); opacity: .95 } 100% { transform: scale(2.4); opacity: 0 } }
+@keyframes battle-flash { 0%, 100% { opacity: 0 } 15% { opacity: .75 } }
+@keyframes battle-star { 0% { transform: translate(0, 0) scale(.4) rotate(0); opacity: 1 } 100% { transform: translate(var(--dx), var(--dy)) scale(1.1) rotate(220deg); opacity: 0 } }
+@keyframes battle-pip { 0% { transform: scale(.5) } 60% { transform: scale(1.35) } 100% { transform: scale(1) } }
+@keyframes battle-fog { 0%, 100% { opacity: .9 } 50% { opacity: .75 } }
+@keyframes battle-timer-pulse { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.12) } }
+@media (prefers-reduced-motion: reduce) {
+  .battle-sprite { animation: none; }
+  [class*="animate-[battle-"] { animation: none !important; }
 }
