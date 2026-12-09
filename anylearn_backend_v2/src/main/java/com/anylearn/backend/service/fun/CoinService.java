@@ -40,6 +40,7 @@ public class CoinService {
     public static final String SOURCE_FARM_REWARD = "farm_reward"; // plan 22: levels and chapters (one-time, outside the cap)
     public static final String SOURCE_FARM_EXPAND = "farm_expand"; // plan 22: buying plots
     public static final String SOURCE_SHOP_VOUCHER = "shop_voucher"; // a voucher bought with Leo Xu
+    public static final String SOURCE_BATTLE = "battle";   // plan 23: Võ đài Leo wins, stages, region chests
 
     private final JdbcTemplate jdbc;
     private final FunSettings funSettings;

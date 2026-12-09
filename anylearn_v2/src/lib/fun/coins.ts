@@ -16,6 +16,7 @@ export const COIN_SOURCE_LABEL: Record<string, string> = {
   arena: 'Thưởng Đấu trường Leo',
   farm_sell: 'Bán nông sản ở Nông trại',
   farm_seed: 'Mua hạt và phân bón',
+  battle: 'Thưởng Võ đài Leo',
 }
 
 export function coinSourceLabel(source: string): string {

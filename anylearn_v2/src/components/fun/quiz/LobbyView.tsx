@@ -68,6 +68,13 @@ export default function LobbyView({ token, me, shop, fetchedAt, prep, onMult, on
     <div className="grid gap-4">
       <LeoSays ctx={quizLobbyContext(me, new Date().getDate())} />
       <RankCard profile={me.profile} />
+      <Link href="/fun/battle" className="mt-3 flex items-center gap-3 rounded-2xl bg-gradient-to-r from-battle-sky to-battle-sky-2 px-4 py-3 text-white no-underline">
+        <span className="min-w-0 flex-1">
+          <span className="block text-sm font-black">Võ đài Leo</span>
+          <span className="block text-xs text-white/80">Đấu đối kháng: đúng là ra đòn, thắng cũng được sao Leo rank</span>
+        </span>
+        <span className="shrink-0 rounded-full bg-yellow px-3 py-1 text-xs font-bold text-ink">Vào đấu</span>
+      </Link>
       <Link href="/fun/quiz/board" className="flex min-h-12 items-center justify-between rounded-2xl bg-white px-4 text-sm font-extrabold text-ink no-underline ring-1 ring-line">Bảng xếp hạng tuần, tháng và theo hạng <span aria-hidden className="text-muted">›</span></Link>
 
       <div className="flex items-center justify-between rounded-2xl bg-white px-4 py-3 text-sm ring-1 ring-line">

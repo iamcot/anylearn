@@ -1,0 +1,128 @@
+@host = http://localhost:8080/v2
+@token = {{$dotenv JWT_TOKEN}}
+@admin = {{$dotenv ADMIN_TOKEN}}
+
+### Võ đài Leo (plan 23): lobby (rank, energy, items, fighters, regions, active match)
+GET {{host}}/api/battle/lobby
+Authorization: Bearer {{token}}
+
+### One region of the journey (0..7)
+GET {{host}}/api/battle/region/0
+Authorization: Bearer {{token}}
+
+### Pick a fighter (opens with the best Leo rank)
+PUT {{host}}/api/battle/fighter
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "fighter": "leo" }
+
+### Start a stage (id from the region call)
+POST {{host}}/api/battle/stage/1/start
+Authorization: Bearer {{token}}
+
+### Ranked match against a ghost or Leo máy (mult = mult2 | mult3, shield)
+POST {{host}}/api/battle/ranked
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "mult": null, "shield": false }
+
+### Live queue: join, poll every second, leave
+POST {{host}}/api/battle/queue
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{}
+
+###
+GET {{host}}/api/battle/queue
+Authorization: Bearer {{token}}
+
+###
+DELETE {{host}}/api/battle/queue
+Authorization: Bearer {{token}}
+
+### Friend room: create (questions 5|10|15, level 0 = by the host's rank, hp 100|150|200), join by code, ready
+POST {{host}}/api/battle/room
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "questions": 10, "level": 0, "hp": 150 }
+
+###
+POST {{host}}/api/battle/room/join
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "code": "1234" }
+
+###
+POST {{host}}/api/battle/match/1/ready
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "ready": true }
+
+### State of a match (poll every second; since = last emote id seen)
+GET {{host}}/api/battle/match/1
+Authorization: Bearer {{token}}
+
+### Answer: option = shown position 0..3, null = no answer; away = the page was hidden
+POST {{host}}/api/battle/match/1/answer
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "qNo": 1, "option": 2, "away": false }
+
+### Stage lifeline (fifty | time)
+POST {{host}}/api/battle/match/1/lifeline
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "item": "fifty" }
+
+### Emote (live / friend): hay_qua | oi | co_len | choi_lai | cam_on
+POST {{host}}/api/battle/match/1/emote
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "key": "co_len" }
+
+### Give up / leave a room
+POST {{host}}/api/battle/match/1/leave
+Authorization: Bearer {{token}}
+
+### History and review of a finished match
+GET {{host}}/api/battle/history
+Authorization: Bearer {{token}}
+
+###
+GET {{host}}/api/battle/match/1/review
+Authorization: Bearer {{token}}
+
+### Admin: settings ({numbers, fields}), overview, stages
+GET {{host}}/admin/battle/settings
+Authorization: Bearer {{admin}}
+
+###
+PUT {{host}}/admin/battle/settings
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "numbers": { "ranked_hp": 200, "win_coins": 5 } }
+
+###
+GET {{host}}/admin/battle/overview
+Authorization: Bearer {{admin}}
+
+###
+GET {{host}}/admin/battle/stages
+Authorization: Bearer {{admin}}
+
+###
+PUT {{host}}/admin/battle/stages/1
+Authorization: Bearer {{admin}}
+Content-Type: application/json
+
+{ "hp": 90, "questions": 10, "damage": 15, "energy": 3, "skill": "", "active": 1 }

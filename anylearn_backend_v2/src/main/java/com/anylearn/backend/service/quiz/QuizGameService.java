@@ -730,6 +730,22 @@ public class QuizGameService {
         out.put("starsBefore", p.stars());
         out.put("rankBefore", p.rank());
 
+        out.put("reward", rankUpReward(userId, p, r, out));
+
+        String drop = allowDrop ? rollDrop(userId, correct, streak) : null;
+        out.put("drop", drop);
+        out.put("dropLabel", drop == null ? null : QuizItems.LABELS.get(drop));
+
+        events.record(userId, GameEventService.GAME_QUIZ, "answer", outcome + " r" + after.rank() + " s" + after.stars() + (flagged ? " flagged" : ""), 0);
+        out.put("profile", profileView(profile(userId)));
+        out.put("items", items(userId));
+        out.put("coins", coins.balance(userId));
+        return out;
+    }
+
+    /** The one-time reward of reaching a new best rank (coins, a shield, a sticker, the banner); empty when none is due. */
+    private Map<String, Object> rankUpReward(long userId, Profile p, QuizProgress.Result r, Map<String, Object> out) {
+        QuizProgress.State after = r.after();
         Map<String, Object> reward = new LinkedHashMap<>();
         // the reward of a rank is paid once per person: only ranks above the best one reached so far pay
         if (r.rankedUp() && after.rank() > p.best()) {
@@ -751,16 +767,85 @@ public class QuizGameService {
             out.put("achievement", achievements.grant(userId, AchievementRules.RANKUP, "rankup:" + QuizRules.RANKS.get(after.rank()).key(),
                     "Lên hạng " + rankLabel + " trong Leo rank", "Đã leo đến hạng " + rankLabel, QuizRules.RANKS.get(after.rank()).key()));
         }
-        out.put("reward", reward);
+        return reward;
+    }
 
-        String drop = allowDrop ? rollDrop(userId, correct, streak) : null;
-        out.put("drop", drop);
-        out.put("dropLabel", drop == null ? null : QuizItems.LABELS.get(drop));
+    // ---------------------------------------------------------------- Võ đài Leo (plan 23)
 
-        events.record(userId, GameEventService.GAME_QUIZ, "answer", outcome + " r" + after.rank() + " s" + after.stars() + (flagged ? " flagged" : ""), 0);
+    /** Spends the energy of a battle (a ranked match or a stage) or throws "Hết năng lượng, hồi 1 sau mm:ss". */
+    public void spendEnergyAmount(long userId, int cost) {
+        if (cost <= 0) return;
+        EnergyRow row = energyRow(userId);
+        int max = settings.energyMax();
+        int regen = settings.energyRegenMinutes();
+        QuizEnergy.State after = QuizEnergy.spend(row.value(), row.at(), now(), max, regen, cost);
+        if (after == null) {
+            int have = QuizEnergy.current(row.value(), row.at(), now(), max, regen);
+            throw new IllegalStateException("Cần " + cost + " năng lượng, bạn đang có " + have + ". Hồi 1 sau " + QuizEnergy.mmss(QuizEnergy.nextInSeconds(row.value(), row.at(), now(), max, regen)));
+        }
+        jdbc.update("UPDATE quiz_profiles SET energy = ?, energy_at = ? WHERE user_id = ?", after.value(), Timestamp.valueOf(after.at()), userId);
+    }
+
+    /** Checks the person holds every item of the list (throws "Bạn chưa có …"). */
+    public void requireItems(long userId, List<String> wanted) {
+        Map<String, Integer> owned = items(userId);
+        Map<String, Integer> need = new HashMap<>();
+        for (String item : wanted) need.merge(item, 1, Integer::sum);
+        for (Map.Entry<String, Integer> e : need.entrySet()) {
+            if (!QuizItems.known(e.getKey())) throw new IllegalArgumentException("Vật phẩm không hợp lệ");
+            if (owned.getOrDefault(e.getKey(), 0) < e.getValue()) throw new IllegalStateException("Bạn chưa có " + QuizItems.LABELS.get(e.getKey()));
+        }
+    }
+
+    /** Takes one copy of each item (already checked with {@link #requireItems}); `ref` goes to the item log. */
+    public void consumeItems(long userId, List<String> items, String ref) {
+        for (String item : items) if (!useItem(userId, item, ref)) throw new IllegalStateException("Bạn chưa có " + QuizItems.LABELS.get(item));
+    }
+
+    /** Current rank index and best rank index of the person (creates the profile). */
+    public int[] rankOf(long userId) {
+        Profile p = profile(userId);
+        return new int[]{p.rank(), p.best()};
+    }
+
+    /** The rank card as the quiz lobby shows it. */
+    public Map<String, Object> rankView(long userId) {
+        return profileView(profile(userId));
+    }
+
+    /**
+     * Moves the Leo rank stars after a ranked battle: a win gains `winStars` (× the lucky star item), a loss works like a
+     * wrong answer (the guard, the shield item), a draw or a flagged match moves nothing. Pays the rank-up reward like the quiz.
+     */
+    @Transactional
+    public Map<String, Object> applyBattle(long userId, int winner, int winStars, int multiplier, boolean shield, boolean flagged) {
+        Profile p = profile(userId);
+        Map<String, Object> out = new LinkedHashMap<>();
+        out.put("rankBefore", p.rank());
+        out.put("starsBefore", p.stars());
+        if (flagged || winner == 0) {
+            out.put("starsGained", 0);
+            out.put("rankedUp", false);
+            out.put("rankedDown", false);
+            out.put("reward", Map.of());
+            out.put("profile", profileView(p));
+            return out;
+        }
+        boolean won = winner == 1;
+        List<Integer> stars = settings.rankStars();
+        QuizProgress.Result r = QuizProgress.apply(stars, new QuizProgress.State(p.rank(), p.stars(), p.guard()), won, Math.max(winStars, 1) * Math.max(multiplier, 1), shield);
+        QuizProgress.State after = r.after();
+        int best = Math.max(p.best(), after.rank());
+        jdbc.update("UPDATE quiz_profiles SET rank_idx = ?, stars = ?, guard = ?, best_rank_idx = ? WHERE user_id = ?",
+                after.rank(), after.stars(), after.guard(), best, userId);
+        board.accumulate(userId, r.starsGained(), false);
+        out.put("starsGained", r.starsGained());
+        out.put("rankedUp", r.rankedUp());
+        out.put("rankedDown", r.rankedDown());
+        out.put("guardLost", r.guardLost());
+        out.put("shieldUsed", r.shieldUsed());
+        out.put("reward", rankUpReward(userId, p, r, out));
         out.put("profile", profileView(profile(userId)));
-        out.put("items", items(userId));
-        out.put("coins", coins.balance(userId));
         return out;
     }
 

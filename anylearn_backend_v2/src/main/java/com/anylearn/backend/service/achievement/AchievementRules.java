@@ -16,7 +16,8 @@ public final class AchievementRules {
     public static final String ARENA = "arena";
     public static final String FOUNDATION = "foundation"; // plan 21: "Mình đã góp gạch xây căn thứ N"
     public static final String JOURNEY = "journey";       // plan 21: a finished chapter of "Hành trình anyLEARN"
-    public static final List<String> TYPES = List.of(RANKUP, STREAK, BOARD, STICKER_SET, ARENA, FOUNDATION, JOURNEY);
+    public static final String BATTLE = "battle";         // plan 23: Võ đài Leo (first ultimate, bosses, regions)
+    public static final List<String> TYPES = List.of(RANKUP, STREAK, BOARD, STICKER_SET, ARENA, FOUNDATION, JOURNEY, BATTLE);
 
     private static final String ALPHABET = "abcdefghjkmnpqrstuvwxyz23456789";
     private static final SecureRandom RANDOM = new SecureRandom();

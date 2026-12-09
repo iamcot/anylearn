@@ -135,6 +135,15 @@ export const SHARE_CARDS = {
     art: 'leo_arena',
     colors: ['#fff8db', '#ffe08a'],
   },
+  battle: {
+    title: 'Võ đài Leo: đấu trắc nghiệm đối kháng | anyLEARN',
+    description: 'Trả lời đúng để ra đòn, đúng liền 5, 7, 10 câu để tung Chưởng Leo, Bão sao, Tuyệt kỹ. Vượt 8 vùng, hạ trùm, thách đấu bạn bè.',
+    eyebrow: 'anyLEARN · Vui học',
+    headline: 'Võ đài Leo: đúng là ra đòn!',
+    sub: 'Chuỗi đúng ra chiêu mạnh · 8 vùng, 48 màn · Thách đấu bạn bè',
+    art: 'leo_rank',
+    colors: FUN,
+  },
   quiz: {
     title: 'Leo rank: đố vui leo hạng | anyLEARN',
     description: 'Trả lời đúng để leo từ hạng Đồng lên Huyền thoại, dùng quyền trợ giúp và nhận quà khi lên hạng.',

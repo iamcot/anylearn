@@ -164,6 +164,10 @@ Chi tiết và trạng thái: `plans/21-gamification-first-order.md`.
 
 Kế hoạch: `plans/22-nong-trai-leo.md` (đã chốt 6 quyết định 09/11/2026), prompt ảnh: `plans/22-nong-trai-leo-asset-prompts.md`. Việc 22.1 đến 22.8 trong mục 13 của plan; mục 14 đã có quyết định. **22.1 + 22.2 (bản đầu) đã làm**: V83, luật thuần + test, API, chợ với trần lãi, `/fun/farm`, admin `/fun-farm`. Còn thiếu của 22.1: thùng ủ phân, mở ô bằng Leo Xu, ảnh / âm thanh. 22.3 đến 22.8 chưa làm.
 
+### Giai đoạn 8 – Võ đài Leo (plan 23)
+
+Kế hoạch `plans/23-vo-dai-leo.md`, prompt ảnh / âm thanh `plans/23-vo-dai-leo-asset-prompts.md`. **Đã làm 09/12/2026**: V88, luật + test, engine trận (Hành trình 48 màn, đấu hạng với bóng / Leo máy, đấu trực tiếp, thách đấu bạn), API, các trang `/fun/battle*`, admin `/fun-battle`, script `scripts/battle_assets.py`. Chưa có ảnh / âm thanh thật.
+
 ## Nhật ký
 
 ### 29/10/2026 – t2m: bản đầu của tool video (19.B1 đến 19.B4)
